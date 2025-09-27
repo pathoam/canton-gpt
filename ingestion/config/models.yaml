@@ -1,0 +1,93 @@
+# Model configuration for DSPy data generation
+
+# OpenRouter configuration (recommended)
+openrouter:
+  enabled: true
+  api_base: "https://openrouter.ai/api/v1"
+  
+  # Available models with cost/performance tradeoffs
+  models:
+    # Fast & Cheap options (good for bulk data generation)
+    fast:
+      - model: "anthropic/claude-3-haiku-20240307"
+        cost_per_1k: 0.00025  # Input tokens
+        description: "Fastest Claude model, great for bulk processing"
+      
+      - model: "mistralai/mistral-7b-instruct"
+        cost_per_1k: 0.00007
+        description: "Very fast open-source model"
+      
+      - model: "meta-llama/llama-3.1-8b-instruct"
+        cost_per_1k: 0.00006
+        description: "Latest Llama, very cost-effective"
+    
+    # Balanced options (good quality/speed ratio)
+    balanced:
+      - model: "anthropic/claude-3-sonnet-20240229"
+        cost_per_1k: 0.003
+        description: "Balanced Claude model, good for complex tasks"
+      
+      - model: "openai/gpt-4-turbo-preview"
+        cost_per_1k: 0.01
+        description: "GPT-4 Turbo, excellent quality"
+      
+      - model: "mistralai/mixtral-8x7b-instruct"
+        cost_per_1k: 0.00024
+        description: "Strong open-source MoE model"
+    
+    # High quality options (best for complex reasoning)
+    quality:
+      - model: "anthropic/claude-3-opus-20240229"
+        cost_per_1k: 0.015
+        description: "Best Claude model, exceptional quality"
+      
+      - model: "openai/gpt-4"
+        cost_per_1k: 0.03
+        description: "Original GPT-4, most capable"
+      
+      - model: "meta-llama/llama-3.1-70b-instruct"
+        cost_per_1k: 0.0008
+        description: "Largest Llama, great open-source option"
+
+# DSPy strategy configuration
+dspy_config:
+  # Which model tier to use for different tasks
+  model_selection:
+    document_processing: "fast"      # High volume, simple extraction
+    question_generation: "balanced"  # Needs good reasoning
+    code_explanation: "balanced"     # Technical accuracy important
+    concept_extraction: "fast"        # Pattern matching mostly
+    tutorial_generation: "quality"   # Complex creative task
+  
+  # DSPy techniques for different tasks
+  techniques:
+    default: "ChainOfThought"        # Good general purpose
+    reasoning: "ReAct"               # For complex reasoning
+    code: "ProgramOfThought"         # For code generation
+    creative: "ChainOfThoughtWithHint"  # For creative tasks
+  
+  # Optimization settings
+  optimization:
+    max_examples: 10                # Examples for few-shot learning
+    temperature: 0.7                 # Creativity vs consistency
+    max_tokens: 2000                # Max response length
+    retry_on_failure: true
+    max_retries: 3
+
+# Data generation pipeline settings
+pipeline:
+  # Batch processing
+  batch_size: 10                    # Process N documents at once
+  parallel_workers: 3               # Concurrent API calls
+  
+  # Quality control
+  min_example_length: 50            # Minimum chars for valid example
+  max_example_length: 5000          # Maximum chars per example
+  
+  # Diversity settings
+  examples_per_document: 5          # How many examples to generate
+  variation_prompts: true           # Use different prompt variations
+  
+  # Cost management
+  max_cost_per_run: 10.00          # Stop if cost exceeds this (USD)
+  log_costs: true                   # Track API costs

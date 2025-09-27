@@ -1,0 +1,57 @@
+# Web framework and API
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+jinja2>=3.1.2
+python-multipart>=0.0.6
+websockets>=11.0
+aiofiles>=23.0.0
+httpx>=0.25.0
+
+# Core dependencies (optional for now, needed for fine-tuning later)
+# torch>=2.0.0
+# transformers>=4.35.0
+# datasets>=2.14.0
+# accelerate>=0.24.0
+# peft>=0.6.0
+# bitsandbytes>=0.41.0
+
+# Data ingestion
+firecrawl-py>=0.0.8
+pypdf2>=3.0.0
+pdfplumber>=0.10.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# RAG system
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.0
+graphiti>=0.1.0
+langchain>=0.1.0
+
+# DSPy for synthetic data generation
+dspy-ai>=2.4.0
+
+# Graph database and knowledge graph
+neo4j>=5.13.0
+graphiti-core>=0.3.0
+
+# API and serving
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.4.0
+python-multipart>=0.0.6
+
+# Utilities
+numpy>=1.24.0
+pandas>=2.0.0
+tqdm>=4.66.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+wandb>=0.16.0
+
+# Development
+pytest>=7.4.0
+black>=23.9.0
+flake8>=6.1.0
+mypy>=1.6.0

@@ -1,0 +1,58 @@
+canton_sources:
+  web_urls:
+    - url: "https://docs.daml.com/canton/"
+      description: "Main Canton documentation"
+      priority: high
+      scrape_depth: 3
+    - url: "https://github.com/digital-asset/canton"
+      description: "Canton GitHub repository"
+      priority: high
+      scrape_depth: 2
+    - url: "https://www.canton.io/"
+      description: "Canton official website" 
+      priority: medium
+      scrape_depth: 2
+    - url: "https://blog.daml.com/daml-driven-development"
+      description: "Daml development blog"
+      priority: medium
+      scrape_depth: 1
+
+  pdf_files:
+    - path: "./data/raw/pdfs/canton_whitepaper.pdf"
+      description: "Canton Network Whitepaper"
+      priority: high
+    - path: "./data/raw/pdfs/daml_specification.pdf"
+      description: "Daml Language Specification"
+      priority: high
+
+  github_repos:
+    - repo: "digital-asset/canton"
+      description: "Main Canton repository"
+      include_patterns:
+        - "*.scala"
+        - "*.md"
+        - "*.proto"
+        - "docs/**"
+      exclude_patterns:
+        - "target/**"
+        - "*.class"
+
+processing_config:
+  text_extraction:
+    min_text_length: 50
+    max_text_length: 4000
+    preserve_formatting: true
+    extract_code_blocks: true
+    
+  image_handling:
+    extract_images: true
+    min_image_size: 100  # pixels
+    supported_formats: ["png", "jpg", "jpeg", "svg", "gif"]
+    associate_with_context: true
+    context_window: 500  # characters before/after image
+    
+  content_filtering:
+    remove_navigation: true
+    remove_ads: true
+    remove_cookies: true
+    focus_main_content: true

@@ -1,0 +1,48 @@
+# Development overrides for docker-compose.yml
+# This file provides development-specific configurations
+
+version: '3.8'
+
+services:
+  neo4j:
+    environment:
+      # Development settings - more verbose logging
+      - NEO4J_dbms_logs_debug_level=DEBUG
+      - NEO4J_dbms_tx__log_rotation_retention__policy=1 days
+    # Mount local import directory for development
+    volumes:
+      - ./data/neo4j_import:/var/lib/neo4j/import
+    # Additional ports for debugging if needed
+    # ports:
+    #   - "7473:7473"  # HTTPS (if needed)
+
+  # Development ChromaDB with local data mounting
+  chromadb:
+    volumes:
+      - ./data/chromadb:/chroma/chroma
+    environment:
+      - CHROMA_SERVER_CORS_ALLOW_ORIGINS=["http://localhost:8080"]
+
+  # Development API service (for local development)
+  canton-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: canton-api
+    ports:
+      - "8080:8080"
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=canton-password
+      - CHROMADB_HOST=chromadb
+      - CHROMADB_PORT=8000
+    volumes:
+      - .:/app
+      - ./data:/app/data
+    depends_on:
+      - neo4j
+      - chromadb
+    restart: unless-stopped
+    profiles:
+      - api  # Enable with --profile api
